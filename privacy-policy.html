@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>개인정보처리방침 — 묘멘트</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif;
+      background: #0D0B1E;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.8;
+      padding: 32px 16px 64px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    h1 { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+    .subtitle { font-size: 13px; color: rgba(255,255,255,0.40); margin-bottom: 36px; }
+    h2 {
+      font-size: 15px; font-weight: 700; color: #FF8FAB;
+      margin: 32px 0 10px; padding-left: 10px;
+      border-left: 3px solid #FF8FAB;
+    }
+    p { font-size: 14px; color: rgba(255,255,255,0.75); margin-bottom: 10px; }
+    ul { padding-left: 20px; margin-bottom: 10px; }
+    li { font-size: 14px; color: rgba(255,255,255,0.75); margin-bottom: 6px; }
+    .card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin: 12px 0;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,143,171,0.15);
+      border: 1px solid rgba(255,143,171,0.30);
+      color: #FF8FAB;
+      font-size: 11px; font-weight: 700;
+      padding: 2px 8px; border-radius: 99px;
+      margin-bottom: 8px;
+    }
+    .badge.green {
+      background: rgba(76,175,130,0.15);
+      border-color: rgba(76,175,130,0.30);
+      color: #4CAF82;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+    th { text-align: left; padding: 8px 10px; color: rgba(255,255,255,0.45); font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    td { padding: 8px 10px; color: rgba(255,255,255,0.75); border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: top; }
+    a { color: #FF8FAB; text-decoration: none; }
+    .divider { border: none; border-top: 1px solid rgba(255,255,255,0.07); margin: 28px 0; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <h1>🐱 묘멘트 개인정보처리방침</h1>
+  <p class="subtitle">시행일: 2026년 6월 6일 &nbsp;|&nbsp; 최종 수정: 2026년 6월 6일</p>
+
+  <p>
+    묘멘트(이하 "서비스")는 사용자의 개인정보를 중요하게 생각합니다.
+    본 방침은 서비스가 수집·이용·보관·제공하는 개인정보의 종류와 목적, 방법을 설명합니다.
+  </p>
+
+  <!-- ── 1. 수집 항목 ── -->
+  <h2>1. 수집하는 개인정보 항목</h2>
+
+  <div class="card">
+    <span class="badge">마이크 / 오디오</span>
+    <p>고양이 소리를 분류하기 위해 마이크 권한이 필요합니다. 녹음된 오디오는 <strong>기기 내부(로컬 IndexedDB)</strong>에만 저장되며, 사용자가 명시적으로 클라우드 동기화를 활성화하지 않는 한 서버로 전송되지 않습니다.</p>
+  </div>
+
+  <div class="card">
+    <span class="badge green">온디바이스 AI (YAMNet · Gemma)</span>
+    <p>소리 분류(YAMNet)와 AI 채팅(Gemma 4)은 <strong>완전히 기기 내부에서 실행</strong>됩니다. 녹음 데이터, 반려동물 정보, 대화 내용은 AI 추론을 위해 외부 서버로 전송되지 않습니다.</p>
+  </div>
+
+  <div class="card">
+    <span class="badge">기기 식별자</span>
+    <p>서비스는 랜덤 생성 UUID(<code>meow_device_id</code>)를 기기 내부에 저장하여 기기별 설정을 구분합니다. 이 식별자는 개인을 직접 특정하지 않으며, 서버로 전송되지 않습니다.</p>
+  </div>
+
+  <div class="card">
+    <span class="badge">Firebase 계정 정보</span>
+    <p>클라우드 동기화 기능을 사용하려면 Firebase Authentication으로 로그인이 필요합니다. 이때 이메일 주소 및 Firebase UID가 수집됩니다.</p>
+  </div>
+
+  <div class="card">
+    <span class="badge">크래시 로그</span>
+    <p>앱 안정성 개선을 위해 Firebase Crashlytics가 자동으로 크래시 발생 시 기기 모델, OS 버전, 스택 트레이스 등 기술 정보를 수집합니다. 이 데이터는 개인을 식별하는 데 사용되지 않습니다.</p>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ── 2. 수집 목적 ── -->
+  <h2>2. 개인정보 수집·이용 목적</h2>
+  <table>
+    <tr><th>수집 항목</th><th>이용 목적</th></tr>
+    <tr><td>오디오 데이터</td><td>고양이 소리 분류 및 AI 해석</td></tr>
+    <tr><td>반려동물 정보</td><td>AI 개인화 채팅, 일지·활동 기록</td></tr>
+    <tr><td>기기 UUID</td><td>기기별 설정 저장, Remote Config 단계적 배포</td></tr>
+    <tr><td>이메일·Firebase UID</td><td>클라우드 동기화 계정 식별</td></tr>
+    <tr><td>크래시 로그</td><td>앱 버그 수정 및 안정성 향상</td></tr>
+  </table>
+
+  <hr class="divider" />
+
+  <!-- ── 3. 보유 기간 ── -->
+  <h2>3. 개인정보 보유 및 이용 기간</h2>
+  <ul>
+    <li>로컬 데이터(오디오, 일지, 반려동물 정보): 사용자가 앱을 삭제하거나 직접 초기화할 때까지</li>
+    <li>Firebase 계정 정보: 계정 삭제 요청 시 즉시 파기</li>
+    <li>Firebase Storage 데이터: 계정 삭제 또는 파일 직접 삭제 시 파기</li>
+    <li>Crashlytics 로그: Google Firebase 정책에 따라 최대 90일</li>
+  </ul>
+
+  <hr class="divider" />
+
+  <!-- ── 4. 제3자 제공 ── -->
+  <h2>4. 개인정보의 제3자 제공</h2>
+  <p>서비스는 원칙적으로 수집한 개인정보를 제3자에게 제공하지 않습니다. 다만, 다음 서비스를 통해 일부 기술 정보가 처리될 수 있습니다.</p>
+  <table>
+    <tr><th>서비스</th><th>제공 항목</th><th>목적</th><th>위치</th></tr>
+    <tr><td>Google Firebase Authentication</td><td>이메일, UID</td><td>계정 관리</td><td>미국</td></tr>
+    <tr><td>Google Firebase Storage</td><td>오디오 파일(옵트인)</td><td>클라우드 동기화</td><td>미국</td></tr>
+    <tr><td>Google Firebase Crashlytics</td><td>기기 정보, 스택 트레이스</td><td>크래시 분석</td><td>미국</td></tr>
+    <tr><td>Google Firebase Remote Config</td><td>기기 UUID</td><td>단계적 기능 배포</td><td>미국</td></tr>
+  </table>
+  <p>위 서비스는 Google의 개인정보처리방침(<a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a>)에 따라 운영됩니다.</p>
+
+  <hr class="divider" />
+
+  <!-- ── 5. 국외 이전 ── -->
+  <h2>5. 개인정보의 국외 이전</h2>
+  <p>클라우드 동기화 및 Firebase 서비스 이용 시 개인정보가 미국 소재 Google LLC 서버로 이전될 수 있습니다. 해당 이전은 Google의 표준 계약 조항(SCCs) 및 적절한 보호 조치하에 이루어집니다.</p>
+
+  <hr class="divider" />
+
+  <!-- ── 6. 정보주체 권리 ── -->
+  <h2>6. 정보주체의 권리</h2>
+  <p>사용자는 언제든지 다음 권리를 행사할 수 있습니다.</p>
+  <ul>
+    <li><strong>열람:</strong> 앱 내 설정에서 저장된 반려동물 정보 및 기록 확인</li>
+    <li><strong>수정·삭제:</strong> 앱 내 반려동물 편집/삭제 기능으로 직접 처리</li>
+    <li><strong>계정 삭제:</strong> 앱 설정 → 계정 삭제 또는 아래 이메일로 요청</li>
+    <li><strong>클라우드 동기화 철회:</strong> 앱 설정에서 클라우드 동기화 비활성화</li>
+  </ul>
+  <p>계정 및 데이터 삭제 요청: <a href="mailto:khcy2hhu@gmail.com">khcy2hhu@gmail.com</a></p>
+
+  <hr class="divider" />
+
+  <!-- ── 7. 보안 ── -->
+  <h2>7. 개인정보 보호 조치</h2>
+  <ul>
+    <li>모든 네트워크 통신은 TLS/HTTPS로 암호화</li>
+    <li>온디바이스 AI 추론: 오디오·대화 데이터 외부 전송 없음</li>
+    <li>Firebase Security Rules 적용으로 타인의 데이터 접근 차단</li>
+    <li>앱 서명키는 안전하게 보관되며 공개되지 않음</li>
+  </ul>
+
+  <hr class="divider" />
+
+  <!-- ── 8. 어린이 ── -->
+  <h2>8. 어린이 개인정보보호</h2>
+  <p>묘멘트는 만 14세 미만 어린이를 대상으로 하지 않습니다. 만 14세 미만 사용자의 개인정보가 수집된 것을 인지한 경우 즉시 삭제 조치합니다.</p>
+
+  <hr class="divider" />
+
+  <!-- ── 9. 방침 변경 ── -->
+  <h2>9. 개인정보처리방침 변경</h2>
+  <p>본 방침이 변경될 경우 앱 내 공지 또는 본 페이지를 통해 사전에 안내합니다. 중요한 변경의 경우 최소 7일 전에 공지합니다.</p>
+
+  <hr class="divider" />
+
+  <!-- ── 10. 문의 ── -->
+  <h2>10. 개인정보 보호 책임자 및 문의</h2>
+  <div class="card">
+    <p><strong>서비스명:</strong> 묘멘트 (Meow Moment)</p>
+    <p><strong>개인정보 보호 책임자:</strong> 묘멘트 운영팀</p>
+    <p><strong>문의 이메일:</strong> <a href="mailto:khcy2hhu@gmail.com">khcy2hhu@gmail.com</a></p>
+    <p><strong>처리 기간:</strong> 문의 접수 후 5 영업일 이내 회신</p>
+  </div>
+
+</div>
+</body>
+</html>
